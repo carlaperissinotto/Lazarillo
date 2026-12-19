@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Análisis automático del texto completo del Lazarillo de Tormes: palabras, vocales, consonantes y apariciones de personajes.">
+  <title>Análisis del Lazarillo de Tormes</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Análisis del <cite>Lazarillo de Tormes</cite></h1>
+  </header>
+
+  <main>
+    <p>
+      Esta página lee automáticamente el archivo
+      <a href="lazarillo_limpio.txt">lazarillo_limpio.txt</a>,
+      que contiene el prólogo y los siete tratados, y muestra los recuentos
+      calculados con JavaScript.
+    </p>
+
+    <p id="estado" role="status">Analizando el texto…</p>
+
+    <p id="error" role="alert" hidden></p>
+
+    <table id="resultados">
+      <caption>Recuentos del texto completo del <cite>Lazarillo de Tormes</cite></caption>
+      <thead>
+        <tr>
+          <th scope="col">Medida</th>
+          <th scope="col">Resultado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Palabras</th>
+          <td id="res-palabras">—</td>
+        </tr>
+        <tr>
+          <th scope="row">Vocales</th>
+          <td id="res-vocales">—</td>
+        </tr>
+        <tr>
+          <th scope="row">Consonantes</th>
+          <td id="res-consonantes">—</td>
+        </tr>
+        <tr>
+          <th scope="row">Lázaro de Tormes («Lázaro»)</th>
+          <td id="res-lazaro">—</td>
+        </tr>
+        <tr>
+          <th scope="row">El ciego («ciego»)</th>
+          <td id="res-ciego">—</td>
+        </tr>
+        <tr>
+          <th scope="row">El clérigo de Maqueda («clérigo»)</th>
+          <td id="res-clerigo">—</td>
+        </tr>
+        <tr>
+          <th scope="row">El arcipreste de San Salvador («arcipreste»)</th>
+          <td id="res-arcipreste">—</td>
+        </tr>
+        <tr>
+          <th scope="row">La mujer de Lázaro («mi mujer»)</th>
+          <td id="res-mi-mujer">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer>
+    <p>Carla Perissinotto Epila · <time datetime="2026-12">diciembre de 2026</time></p>
+    <p>© 2026 Carla Perissinotto Epila</p>
+    <p>Texto analizado: <a href="lazarillo_limpio.txt">lazarillo_limpio.txt</a></p>
+  </footer>
+</body>
+</html>

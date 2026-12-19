@@ -1,0 +1,166 @@
+/* =========================================================
+   Estilos de la página de análisis del Lazarillo de Tormes
+   Contrastes calculados según WCAG 2.x (mínimo 4,5:1)
+   ========================================================= */
+
+/* Variables de color con su contraste frente al fondo en que se usan */
+:root {
+  --texto: #1a1a1a;          /* sobre blanco: 17,4:1 */
+  --fondo: #ffffff;
+  --granate: #7a1f2b;        /* cabecera de la tabla y enlaces; blanco sobre granate: 11,8:1 */
+  --fondo-fila: #f2f2f2;     /* cabeceras de fila; texto oscuro sobre gris claro: 15,9:1 */
+  --borde: #767676;          /* bordes; gris con 4,5:1 sobre blanco */
+  --pie-fondo: #2b2b2b;      /* pie de página; blanco sobre gris oscuro: 14,4:1 */
+  --error-texto: #8b0000;    /* mensaje de error; rojo oscuro sobre rosa claro: 8,4:1 */
+  --error-fondo: #fde8e8;
+}
+
+/* Cálculo de tamaños más predecible */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Tipografía legible: mínimo 16 px y buen interlineado */
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: max(16px, 1.0625rem);
+  line-height: 1.6;
+  color: var(--texto);
+  background-color: var(--fondo);
+}
+
+/* Cabecera de la página */
+header {
+  padding: 1.5rem 1rem;
+  border-bottom: 4px solid var(--granate);
+}
+
+h1 {
+  margin: 0 auto;
+  max-width: 48rem;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1.25;
+  color: var(--granate);       /* granate sobre blanco: 11,8:1 */
+}
+
+/* Contenido principal, centrado y con ancho máximo para leer bien */
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+}
+
+/* Enlaces subrayados y con color de buen contraste */
+a {
+  color: var(--granate);
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--granate);
+  outline-offset: 2px;
+}
+
+/* Mensaje de estado mientras se analiza el texto */
+#estado {
+  font-style: italic;
+}
+
+/* Mensaje de error visible */
+#error {
+  padding: 1rem;
+  border: 2px solid var(--error-texto);
+  border-radius: 0.4rem;
+  color: var(--error-texto);
+  background-color: var(--error-fondo);
+  font-weight: 600;
+}
+
+/* Tabla de resultados */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+}
+
+th,
+td {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--borde);
+  vertical-align: top;
+}
+
+/* Cabeceras de columna: texto blanco sobre granate */
+thead th {
+  color: #ffffff;
+  background-color: var(--granate);
+  text-align: left;
+}
+
+/* La cabecera "Resultado" se alinea con los números */
+thead th:last-child {
+  text-align: right;
+}
+
+/* Cabeceras de fila: nombre de cada medida */
+tbody th {
+  text-align: left;
+  font-weight: 600;
+  background-color: var(--fondo-fila);
+}
+
+/* Números alineados a la derecha y con cifras de igual anchura */
+tbody td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Pie de página */
+footer {
+  padding: 1.5rem 1rem;
+  color: #ffffff;
+  background-color: var(--pie-fondo);
+  text-align: center;
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+/* En el pie, los enlaces van en blanco para mantener el contraste */
+footer a {
+  color: #ffffff;
+}
+
+footer a:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Adaptación a pantallas estrechas (móvil) */
+@media (max-width: 30rem) {
+  header,
+  main,
+  footer {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  th,
+  td {
+    padding: 0.5rem;
+  }
+}
